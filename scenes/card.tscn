@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/card.gd" id="1_card"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_card"]
+size = Vector2(90, 120)
+
+[node name="Card" type="Area2D"]
+script = ExtResource("1_card")
+
+[node name="CardCollision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_card")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
