@@ -18,10 +18,27 @@ Memorama_Souls/
 ├── scenes/
 │   ├── main.tscn        Escena principal: cámara, tablero, temporizador y HUD
 │   └── card.tscn        Escena reutilizable de una carta
-└── scripts/
-    ├── main.gd          Reglas del juego (parejas, intentos, victoria/derrota)
-    └── card.gd          Comportamiento y dibujo de cada carta
+├── scripts/
+│   ├── main.gd          Reglas del juego (parejas, intentos, victoria/derrota)
+│   └── card.gd          Comportamiento y dibujo de cada carta
+└── docs/
+    ├── RESUMEN_DOCUMENTACION.md   Resúmenes de la documentación "Paso a paso" + atajos
+    └── capturas/                  Capturas del editor y del juego
 ```
+
+## Capturas
+| Juego | |
+|---|---|
+| ![Tablero](docs/capturas/01_tablero_inicial.png) | ![En curso](docs/capturas/02_partida_en_curso.png) |
+| ![Victoria](docs/capturas/03_victoria.png) | ![Has muerto](docs/capturas/04_has_muerto.png) |
+
+**Editor**
+- [Jerarquía de `main.tscn` + Inspector de Camera2D](docs/capturas/06_editor_main_jerarquia_camera2d.png)
+- [Señal `timeout` del Timer conectada](docs/capturas/07_editor_senal_timeout.png)
+- [Señal `pressed` del botón conectada](docs/capturas/08_editor_senal_boton.png)
+- [`card.tscn`: CollisionShape2D en el Inspector](docs/capturas/09_editor_card_collision.png)
+- [`card.tscn`: señal `input_event` y señal propia `card_clicked`](docs/capturas/10_editor_card_senal_input_event.png)
+- [Editor de scripts con `main.gd`](docs/capturas/11_editor_script_main.png)
 
 ## Jerarquía de nodos
 **card.tscn**
@@ -57,6 +74,9 @@ Main (Node2D)              -> script main.gd
 - Sistema de vidas con pantalla de derrota "HAS MUERTO".
 
 ## Resumen de la documentación ("Paso a paso")
+> Versión completa (3 lecciones, señales, atajos y errores evitados):
+> [docs/RESUMEN_DOCUMENTACION.md](docs/RESUMEN_DOCUMENTACION.md)
+
 - **Nodos y escenas:** el nodo es el bloque básico de Godot (tiene nombre, propiedades, puede recibir
   callbacks y tener hijos). Una escena es un árbol de nodos guardado como archivo (`.tscn`) que puede
   ejecutarse o instanciarse dentro de otras escenas.
